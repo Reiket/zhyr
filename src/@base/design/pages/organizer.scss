@@ -1,0 +1,260 @@
+@use "../settings" as s;
+
+// Organizer dashboard
+.organizer {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 16px 16px 80px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  &__channel {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 20px;
+    color: s.$tg;
+  }
+
+  &__preview-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border: 1px solid s.$border;
+    border-radius: 16px;
+    background: s.$card;
+  }
+
+  &__preview-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &__preview-icon {
+    color: s.$muted;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  &__action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    line-height: 1.25;
+    text-align: center;
+    border: 1px solid s.$border;
+    border-radius: 12px;
+    background: s.$card;
+    font-size: 14px;
+    font-weight: 500;
+    color: inherit;
+
+    @include s.hover {
+      background: s.$secondary;
+    }
+  }
+
+  &__action-icon {
+    color: s.$tg;
+  }
+
+  &__end {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid s.alpha(s.$warning, 0.3);
+    border-radius: 12px;
+    background: s.alpha(s.$warning, 0.1);
+    font-size: 14px;
+    font-weight: 600;
+    color: s.$warning;
+
+    @include s.hover {
+      background: s.alpha(s.$warning, 0.2);
+    }
+  }
+
+  &__search {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  &__search-icon {
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: s.$muted;
+  }
+
+  &__search-input {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 1px solid s.$border;
+    border-radius: 12px;
+    background: s.$card;
+    font-size: 14px;
+    color: s.$foreground;
+    outline: none;
+
+    &::placeholder {
+      color: s.alpha(s.$muted, 0.7);
+    }
+
+    &:focus {
+      border-color: s.$tg;
+    }
+  }
+
+  &__participants {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid s.$border;
+    border-radius: 16px;
+    background: s.$card;
+  }
+
+  &__participant {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+
+    & + & {
+      border-top: 1px solid s.$border;
+    }
+  }
+
+  &__participant-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__participant-handle {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__participant-tickets {
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$muted;
+  }
+
+  &__participant-refs {
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: s.$secondary;
+    font-size: 12px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__empty {
+    padding: 24px 16px;
+    font-size: 14px;
+    text-align: center;
+    color: s.$muted;
+  }
+}
+
+// Metric card (organizer totals and referral totals)
+.stat-card {
+  background: s.$charcoal;
+
+  &--compact {
+    padding: 12px;
+    text-align: center;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$muted;
+  }
+
+  &__value {
+    margin-top: 8px;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 36px;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+
+    &--small {
+      margin-top: 0;
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+
+  &__hint {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$muted;
+
+    &--success {
+      color: s.$success;
+    }
+  }
+
+  &__caption {
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.25;
+    color: s.$muted;
+  }
+}

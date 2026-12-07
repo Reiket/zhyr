@@ -1,0 +1,84 @@
+@keyframes slate-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slate-fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+  }
+}
+
+@keyframes slate-slide-up {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes slate-zoom-in {
+  from {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes slate-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes slate-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes slate-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes slate-ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes slate-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes slate-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

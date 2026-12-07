@@ -1,0 +1,1 @@
+ALTER TABLE "participants" ADD COLUMN "extra_done" boolean DEFAULT false NOT NULL;

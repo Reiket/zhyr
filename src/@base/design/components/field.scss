@@ -1,0 +1,86 @@
+@use "../settings" as s;
+
+// Native input base (inputBase / SlateField)
+.input {
+  width: 100%;
+  border: 1px solid s.$border;
+  border-radius: 12px;
+  background: s.$background;
+  padding: 0 14px;
+  font-size: 14px;
+  color: s.$foreground;
+  outline: none;
+  transition: color 150ms, background-color 150ms, border-color 150ms, box-shadow 150ms;
+
+  &::placeholder {
+    color: s.alpha(s.$muted, 0.6);
+  }
+
+  @include s.hover {
+    border-color: s.alpha(s.$foreground, 0.15);
+  }
+
+  &:focus {
+    border-color: s.alpha(s.$foreground, 0.3);
+    box-shadow: 0 0 0 4px s.alpha(s.$foreground, 0.05);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: s.alpha(s.$destructive, 0.6);
+  }
+}
+
+// Labelled field (SlateField)
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: s.$muted;
+  }
+
+  &__control {
+    position: relative;
+  }
+
+  &__icon {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    color: s.$muted;
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__input {
+    height: 48px;
+
+    &--icon {
+      padding-left: 40px;
+    }
+  }
+
+  &__message {
+    font-size: 12px;
+    line-height: 16px;
+    color: s.alpha(s.$muted, 0.8);
+
+    &--error {
+      color: s.$destructive;
+    }
+  }
+}

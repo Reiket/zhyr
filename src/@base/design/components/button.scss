@@ -1,0 +1,126 @@
+@use "../settings" as s;
+
+// Shared button (SlateButton): base, variants and sizes
+.btn {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  user-select: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px s.$background, 0 0 0 4px s.$ring;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &--sm {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &--md {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &--lg {
+    height: 56px;
+    padding: 0 20px;
+    border-radius: 16px;
+    font-size: 15px;
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &--icon {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 12px;
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &--primary {
+    background: s.$foreground;
+    color: s.$background;
+    @include s.glow-strong;
+    @include s.hover {
+      background: #fff;
+    }
+  }
+
+  &--secondary {
+    border: 1px solid s.$border;
+    background: s.$card;
+    color: s.$foreground;
+    @include s.hover {
+      border-color: s.alpha(s.$foreground, 0.15);
+      background: s.$secondary;
+    }
+  }
+
+  &--ghost {
+    color: s.$muted;
+    @include s.hover {
+      background: s.$secondary;
+      color: s.$foreground;
+    }
+  }
+
+  &--telegram {
+    background: s.$tg;
+    color: #fff;
+    box-shadow: 0 8px 30px -10px s.$tg;
+    @include s.hover {
+      filter: brightness(1.1);
+    }
+  }
+
+  &--danger {
+    background: s.alpha(s.$destructive, 0.12);
+    color: s.$destructive;
+    @include s.hover {
+      background: s.alpha(s.$destructive, 0.2);
+    }
+  }
+}

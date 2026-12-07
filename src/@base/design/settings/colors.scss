@@ -1,5 +1,21 @@
-// $mainColor: #1a1a1a;
+@use "sass:color";
 
-// $example: (
-//   "hover-border": #3c7d46,
-// );
+// Dark-only palette mirrored from the source Tailwind theme.
+$background: #09090b;
+$foreground: #f5f5f4;
+$card: #121214;
+$charcoal: #18181b;
+$secondary: #1c1c20;
+$muted: #8b8b94;
+$border: rgba(245, 245, 244, 0.08);
+$ring: rgba(245, 245, 244, 0.5);
+$tg: #3a9be8;
+$twitch: #9146ff;
+$success: #34d399;
+$warning: #fbbf24;
+$destructive: #f87171;
+
+// Equivalent of Tailwind's opacity modifiers (e.g. `bg-tg/15`).
+@function alpha($c, $a) {
+  @return color.change($c, $alpha: $a);
+}

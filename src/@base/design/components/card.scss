@@ -1,0 +1,21 @@
+@use "../settings" as s;
+
+// Surface card (Card primitive)
+.card {
+  border: 1px solid s.$border;
+  border-radius: 16px;
+  background: s.$card;
+  padding: 16px;
+}
+
+// Small uppercase label above a group (SectionTitle)
+.section-label {
+  margin: 0 0 8px;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: s.$muted;
+}

@@ -1,0 +1,10 @@
+@use "../settings" as s;
+
+// Placeholder for a missing or failed image
+.image-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, s.$secondary, s.$card);
+  color: s.$muted;
+}

@@ -1,0 +1,345 @@
+@use "../settings" as s;
+
+// Participant page: campaign hero, tabs, and condition steps
+.participant {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 16px 16px 80px;
+  }
+
+  &__hero {
+    overflow: hidden;
+    padding: 20px;
+    border: 1px solid s.$border;
+    border-radius: 24px;
+    background: s.$charcoal;
+  }
+
+  &__hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__prizes {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: s.alpha(s.$foreground, 0.1);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  &__prizes-icon {
+    color: s.$warning;
+  }
+
+  &__channel {
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$tg;
+  }
+
+  &__title {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  &__timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  &__timer-cell {
+    padding: 8px 0;
+    border: 1px solid s.alpha(s.$foreground, 0.1);
+    border-radius: 12px;
+    background: s.alpha(s.$background, 0.4);
+    text-align: center;
+  }
+
+  &__timer-value {
+    font-family: s.$fontMono;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__timer-label {
+    font-size: 10px;
+    line-height: 15px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: s.$muted;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+
+    &--tg {
+      color: s.$tg;
+    }
+
+    &--twitch {
+      color: s.$twitch;
+    }
+  }
+
+  &__pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  &__subscribe,
+  &__twitch-link,
+  &__invite {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  &__subscribe {
+    padding: 10px 12px;
+    background: s.$tg;
+
+    @include s.hover {
+      background: s.alpha(s.$tg, 0.9);
+    }
+
+    // Done state: the condition is met, so the button is inactive and shows success
+    &:disabled {
+      border: 1px solid s.alpha(s.$success, 0.4);
+      background: s.alpha(s.$success, 0.15);
+      color: s.$success;
+      cursor: default;
+    }
+  }
+
+  &__twitch-link {
+    padding: 10px 12px;
+    background: s.$twitch;
+
+    @include s.hover {
+      background: s.alpha(s.$twitch, 0.9);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+  }
+
+  &__invite {
+    padding: 12px 0;
+    background: s.$tg;
+
+    @include s.hover {
+      background: s.alpha(s.$tg, 0.9);
+    }
+  }
+
+  &__visit,
+  &__copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid s.$border;
+    border-radius: 12px;
+    background: s.$background;
+    font-size: 14px;
+    font-weight: 500;
+    color: inherit;
+    cursor: pointer;
+
+    @include s.hover {
+      background: s.$secondary;
+    }
+  }
+
+  &__visit {
+    padding: 10px 12px;
+
+    &:disabled {
+      border-color: s.alpha(s.$success, 0.4);
+      background: s.alpha(s.$success, 0.15);
+      color: s.$success;
+      cursor: default;
+    }
+  }
+
+  &__copy {
+    padding: 12px 0;
+  }
+
+  &__copy-icon--done {
+    color: s.$success;
+  }
+
+  &__success {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: s.$success;
+    color: #fff;
+    box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.7);
+    animation: slate-zoom-in 0.15s ease-out;
+  }
+
+  &__success-icon {
+    flex-shrink: 0;
+  }
+
+  &__success-title {
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  &__success-hint {
+    font-size: 12px;
+    line-height: 16px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  &__pending {
+    padding: 12px 16px;
+    border: 1px dashed s.$border;
+    border-radius: 16px;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+    color: s.$muted;
+  }
+
+  &__link {
+    display: block;
+    overflow: hidden;
+    padding: 12px;
+    border: 1px solid s.$border;
+    border-radius: 12px;
+    background: s.$background;
+    font-family: s.$fontMono;
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$tg;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+}
+
+// Condition card and its step marker
+.condition-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &--done {
+    border-color: s.alpha(s.$success, 0.3);
+  }
+}
+
+.step-icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid s.alpha(s.$foreground, 0.15);
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: s.$muted;
+
+  &--done {
+    border: 0;
+    background: s.$success;
+    color: #fff;
+  }
+}
+
+.check-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid s.$border;
+  border-radius: 12px;
+  background: s.$background;
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+
+  @include s.hover {
+    background: s.$secondary;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+}
+
+.check-done {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: s.alpha(s.$success, 0.15);
+  font-size: 14px;
+  font-weight: 500;
+  color: s.$success;
+}
+
+// Small text action, e.g. unlinking the Twitch account
+.participant__unlink {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: s.$muted;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+
+  @include s.hover {
+    color: s.$foreground;
+  }
+}

@@ -1,8 +1,14 @@
 //Connection font ===========================================================================================================================================================================================================================================================================
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600&display=swap");
 
 //Main fontFamily in this web-site
-$fontFamily: "Inter";
+$fontFamily: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+//Display font (brand and headings)
+$fontDisplay: "Unbounded", "Inter", ui-sans-serif, sans-serif;
+
+//Monospace font (technical labels, timers)
+$fontMono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
 //Main fontSize in this web-site
 $fontSize: 14;

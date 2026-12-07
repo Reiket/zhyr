@@ -68,3 +68,65 @@
     }
   }
 }
+
+// Min-width media query (Tailwind-compatible `sm:` / `md:` / `lg:`)
+@mixin up($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+// Hover styles only on pointer devices (Tailwind's `hover:` variant)
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// Subtle noise overlay (Tailwind `grain` utility)
+@mixin grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.09;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@mixin glow {
+  box-shadow: 0 0 0 1px alpha($foreground, 0.06), 0 0 40px -8px alpha($foreground, 0.18);
+}
+
+@mixin glow-strong {
+  box-shadow:
+    0 0 0 1px alpha($foreground, 0.12),
+    0 10px 40px -10px alpha($foreground, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+@mixin hairline {
+  background-image: linear-gradient(90deg, transparent, alpha($foreground, 0.25), transparent);
+}
+
+@mixin text-shine {
+  background-image: linear-gradient(100deg, $foreground 30%, $muted 50%, $foreground 70%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@mixin no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

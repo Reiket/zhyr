@@ -1,0 +1,287 @@
+@use "../settings" as s;
+
+// Bottom sheet (Sheet)
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    animation: slate-fade-in 0.15s ease-out;
+  }
+
+  &__panel {
+    position: relative;
+    width: 100%;
+    border-top: 1px solid s.$border;
+    border-radius: 24px 24px 0 0;
+    background: s.$card;
+    padding: 20px 20px 32px;
+    animation: slate-slide-up 0.3s ease-out;
+  }
+
+  &__handle {
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 16px;
+    border-radius: 9999px;
+    background: s.$secondary;
+  }
+
+  &__title {
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 28px;
+  }
+}
+
+// Info / warning notice inside a sheet
+.sheet-notice {
+  display: flex;
+  gap: 10px;
+  border: 1px solid;
+  border-radius: 12px;
+  padding: 12px;
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+
+    &--tg {
+      color: s.$tg;
+    }
+  }
+
+  &--info {
+    margin-bottom: 12px;
+    border-color: s.alpha(s.$tg, 0.3);
+    background: s.alpha(s.$tg, 0.1);
+    font-size: 12px;
+    line-height: 19.5px;
+    color: s.alpha(s.$foreground, 0.9);
+  }
+
+  &--warning {
+    margin-bottom: 16px;
+    border-color: s.alpha(s.$warning, 0.3);
+    background: s.alpha(s.$warning, 0.1);
+    font-size: 14px;
+    line-height: 20px;
+    color: s.$warning;
+  }
+}
+
+.sheet-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: s.$muted;
+}
+
+.sheet-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid s.$border;
+  border-radius: 12px;
+  background: s.$background;
+  font-size: 14px;
+  color: s.$foreground;
+  outline: none;
+  color-scheme: dark;
+
+  &:focus {
+    border-color: s.$tg;
+  }
+}
+
+.sheet-textarea {
+  width: 100%;
+  resize: none;
+  padding: 12px;
+  border: 1px solid s.$border;
+  border-radius: 12px;
+  background: s.$background;
+  font-size: 14px;
+  color: s.$foreground;
+  outline: none;
+
+  &:focus {
+    border-color: s.$tg;
+  }
+}
+
+.sheet-submit {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 14px 0;
+  border: 0;
+  border-radius: 12px;
+  background: s.$tg;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+}
+
+.sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  &__cancel,
+  &__confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 0;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  &__cancel {
+    border: 1px solid s.$border;
+    background: s.$background;
+    font-weight: 500;
+    color: inherit;
+  }
+
+  &__confirm {
+    border: 0;
+    background: s.$warning;
+    font-weight: 600;
+    color: #000;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+  }
+}
+
+// Transient message above the bottom nav (Toast)
+// Toast: filled by tone, so success and failure stand out from the dark UI
+.toast {
+  pointer-events: none;
+  position: absolute;
+  right: 16px;
+  bottom: 96px;
+  left: 16px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: s.$charcoal;
+  color: s.$foreground;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  @include s.glow;
+  animation: slate-fade-slide-up 0.15s ease-out;
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  &--success {
+    background: s.$success;
+    color: s.$background;
+  }
+
+  &--error {
+    background: s.$destructive;
+    color: s.$background;
+  }
+
+  &--info {
+    border: 1px solid s.$border;
+  }
+}
+
+// Sticky screen header (TopBar)
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 12px;
+  border-bottom: 1px solid s.$border;
+  background: s.alpha(s.$background, 0.85);
+  backdrop-filter: blur(12px);
+
+  &__back,
+  &__action {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 9999px;
+    color: s.$tg;
+
+    @include s.hover {
+      background: s.$card;
+    }
+  }
+
+  &__spacer {
+    width: 8px;
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+// Loading / error placeholder for async screens
+.state-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 16px;
+  font-size: 14px;
+  color: s.$muted;
+  text-align: center;
+
+  &__text {
+    margin: 0;
+  }
+}
+
+.rich-text__link {
+  color: #6ab3f3;
+  text-decoration: underline;
+}

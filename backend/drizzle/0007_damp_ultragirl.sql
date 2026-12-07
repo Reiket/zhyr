@@ -1,0 +1,1 @@
+ALTER TABLE "giveaways" ADD COLUMN "results_posted_at" timestamp with time zone;

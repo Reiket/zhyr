@@ -24,3 +24,8 @@ $mobile: math.div(767.98, 16) + em; // Phones L
 $mobileSmall: math.div(479.98, 16) + em; // Phones S
 $burgerMove: math.div(650, 16) + em;
 $blogCatalogMove: math.div(1161, 16) + em;
+
+// Min-width breakpoints used by the migrated screens (same values as Tailwind's sm / md / lg)
+$bpSm: 640px;
+$bpMd: 768px;
+$bpLg: 1024px;

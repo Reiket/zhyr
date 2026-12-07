@@ -1,11 +1,11 @@
-import {RouterProvider} from 'react-router';
-import {Fragment, type FC} from 'react';
+import { RouterProvider } from 'react-router';
 import { router } from './router'
+import { StoreProvider } from './providers/StoreProvider'
 
-export const App: FC = () => {
+export const App = () => {
   return (
-    <Fragment>
+    <StoreProvider>
       <RouterProvider router={router} />
-    </Fragment>
+    </StoreProvider>
   );
 };

@@ -1,0 +1,408 @@
+@use "../settings" as s;
+
+// Create screen: form layout, footer, and shared field styles
+.create {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+
+  &__body {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 16px;
+  }
+
+  &__footer {
+    position: sticky;
+    bottom: 0;
+    padding: 12px 16px 56px;
+    border-top: 1px solid s.$border;
+    background: s.alpha(s.$background, 0.9);
+    backdrop-filter: blur(12px);
+  }
+
+  &__submit {
+    display: block;
+    width: 100%;
+    padding: 14px 0;
+    border: 0;
+    border-radius: 12px;
+    background: s.$tg;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    @include s.hover {
+      background: s.alpha(s.$tg, 0.9);
+    }
+
+    &:active {
+      transform: scale(0.99);
+    }
+  }
+}
+
+.create-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: s.$foreground;
+}
+
+.create-hint {
+  font-size: 12px;
+  line-height: 16px;
+  color: s.$muted;
+}
+
+.create-input {
+  padding: 12px 14px;
+  font-size: 14px;
+  border-color: s.$border;
+
+  &:hover {
+    border-color: s.$border;
+  }
+
+  &:focus {
+    border-color: s.$tg;
+    box-shadow: 0 0 0 2px s.alpha(s.$tg, 0.3);
+  }
+
+  &::placeholder {
+    color: s.alpha(s.$muted, 0.7);
+  }
+
+  &--icon {
+    padding-left: 40px;
+  }
+
+  &--date {
+    color-scheme: dark;
+  }
+
+  &--twitch:focus {
+    border-color: s.$twitch;
+    box-shadow: 0 0 0 2px s.alpha(s.$twitch, 0.3);
+  }
+
+  &--select {
+    width: auto;
+    padding: 0 10px;
+  }
+
+  &--grow {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+.create-input-wrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+
+  &__icon {
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: s.$muted;
+
+    &--tg {
+      color: s.$tg;
+    }
+  }
+}
+
+.create-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: s.alpha(s.$tg, 0.15);
+  font-size: 14px;
+  font-weight: 500;
+  color: s.$tg;
+  transition: background-color 150ms;
+
+  @include s.hover {
+    background: s.alpha(s.$tg, 0.25);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+}
+
+.create-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 20px;
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &--success {
+    border-color: s.alpha(s.$success, 0.3);
+    background: s.alpha(s.$success, 0.1);
+    color: s.$success;
+  }
+
+  &--danger {
+    border-color: s.alpha(s.$destructive, 0.3);
+    background: s.alpha(s.$destructive, 0.1);
+    color: s.$destructive;
+  }
+}
+
+.settings-row__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: s.$muted;
+}
+
+// Condition rows (Telegram / Twitch / social)
+.condition-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+
+  &--tg {
+    background: s.alpha(s.$tg, 0.15);
+    color: s.$tg;
+  }
+
+  &--twitch {
+    background: s.alpha(s.$twitch, 0.15);
+    color: s.$twitch;
+  }
+}
+
+.condition-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.condition-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.condition-lock {
+  flex-shrink: 0;
+  color: s.$muted;
+}
+
+// Social links list and add row
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: s.$background;
+
+  &__platform {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: s.$secondary;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  &__url {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$muted;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__remove {
+    display: inline-flex;
+    align-items: center;
+    color: s.$muted;
+
+    @include s.hover {
+      color: s.$destructive;
+    }
+  }
+}
+
+.social-add {
+  display: flex;
+  gap: 8px;
+
+  &__button {
+    display: inline-flex;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 12px;
+    background: s.$secondary;
+    color: inherit;
+
+    @include s.hover {
+      background: s.alpha(s.$secondary, 0.7);
+    }
+  }
+}
+
+// Post builder card
+.post-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    border-bottom: 1px solid s.$border;
+  }
+
+  &__tool {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: s.$muted;
+
+    @include s.hover {
+      background: s.$secondary;
+      color: s.$foreground;
+    }
+  }
+
+  &__counter {
+    margin-left: auto;
+    padding-right: 8px;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: s.$muted;
+  }
+
+  &__textarea {
+    display: block;
+    width: 100%;
+    resize: none;
+    padding: 0 16px 8px;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    line-height: 1.625;
+    color: s.$foreground;
+    outline: none;
+  }
+
+  &__media {
+    padding: 0 16px 16px;
+  }
+
+  &__banner {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid s.$border;
+    border-radius: 12px;
+  }
+
+  &__remove-image {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    backdrop-filter: blur(12px);
+
+    @include s.hover {
+      background: rgba(0, 0, 0, 0.8);
+    }
+  }
+
+  &__file {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.6);
+    font-size: 11px;
+    line-height: 16px;
+    color: #fff;
+    backdrop-filter: blur(12px);
+  }
+
+  &__upload {
+    @include s.grain;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 32px 16px;
+    border: 1px dashed s.alpha(s.$foreground, 0.15);
+    border-radius: 12px;
+    background: s.$charcoal;
+    text-align: center;
+    color: inherit;
+
+    @include s.hover {
+      border-color: s.alpha(s.$foreground, 0.3);
+    }
+  }
+
+  &__upload-icon {
+    color: s.alpha(s.$foreground, 0.8);
+  }
+
+  &__upload-title {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &__upload-hint {
+    font-size: 12px;
+    color: s.$muted;
+  }
+}

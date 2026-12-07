@@ -1,0 +1,78 @@
+@use "../settings" as s;
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.grain {
+  @include s.grain;
+}
+
+.glow {
+  @include s.glow;
+}
+
+.glow-strong {
+  @include s.glow-strong;
+}
+
+.hairline {
+  @include s.hairline;
+}
+
+.text-shine {
+  @include s.text-shine;
+}
+
+.shimmer {
+  animation: slate-shimmer 3.5s linear infinite;
+}
+
+.no-scrollbar {
+  @include s.no-scrollbar;
+}
+
+.spin {
+  animation: slate-spin 1s linear infinite;
+}
+
+.fade-in {
+  animation: slate-fade-in 0.15s ease-out;
+}
+
+// Flex helpers
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stack--sm {
+  gap: 6px;
+}
+
+.stack--lg {
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.row--start {
+  align-items: flex-start;
+}
+
+.row--between {
+  justify-content: space-between;
+}

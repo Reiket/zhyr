@@ -1,0 +1,489 @@
+@use "../settings" as s;
+
+// UI kit (design system page)
+.kit {
+  min-height: 100dvh;
+  background-image: radial-gradient(ellipse at top, rgba(245, 245, 244, 0.06), transparent 50%);
+
+  &__header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom: 1px solid s.$border;
+    background: s.alpha(s.$background, 0.8);
+    backdrop-filter: blur(24px);
+  }
+
+  &__header-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 1152px;
+    height: 64px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: s.$muted;
+
+    @include s.hover {
+      color: s.$foreground;
+    }
+  }
+
+  &__divider {
+    width: 1px;
+    height: 16px;
+    background: s.$border;
+  }
+
+  &__brand {
+    font-family: s.$fontDisplay;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+  }
+
+  &__version {
+    padding: 2px 8px;
+    border: 1px solid s.$border;
+    border-radius: 9999px;
+    font-family: s.$fontMono;
+    font-size: 10px;
+    line-height: 15px;
+    color: s.$muted;
+  }
+
+  &__nav {
+    display: none;
+    gap: 4px;
+    margin-left: auto;
+
+    @include s.up(s.$bpLg) {
+      display: flex;
+    }
+  }
+
+  &__nav-link {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$muted;
+    transition: color 150ms, background-color 150ms;
+
+    @include s.hover {
+      background: s.$secondary;
+      color: s.$foreground;
+    }
+  }
+
+  &__main {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  &__hero {
+    @include s.grain;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 64px 0;
+
+    @include s.up(s.$bpMd) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &__hero-title {
+    font-family: s.$fontDisplay;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 40px;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+
+    @include s.up(s.$bpMd) {
+      font-size: 48px;
+      line-height: 48px;
+    }
+  }
+
+  &__hero-text {
+    max-width: 36rem;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 24px;
+    color: s.$muted;
+    text-wrap: pretty;
+  }
+
+  &__swatches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    @include s.up(s.$bpMd) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__type-list {
+    overflow: hidden;
+    border: 1px solid s.$border;
+    border-radius: 16px;
+    background: s.$card;
+  }
+
+  &__type-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+
+    @include s.up(s.$bpMd) {
+      flex-direction: row;
+      align-items: center;
+      gap: 32px;
+    }
+
+    & + & {
+      border-top: 1px solid s.$border;
+    }
+  }
+
+  &__type-label {
+    width: 224px;
+    flex-shrink: 0;
+    font-family: s.$fontMono;
+    font-size: 11px;
+    color: s.$muted;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 12px;
+
+    &--two {
+      @include s.up(s.$bpMd) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    &--three {
+      @include s.up(s.$bpMd) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  }
+
+  &__wide-button {
+    width: 100%;
+    margin-left: auto;
+    justify-content: space-between;
+
+    @include s.up(s.$bpMd) {
+      width: 320px;
+    }
+  }
+
+  &__fields {
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid s.$border;
+    border-radius: 16px;
+    background: s.$card;
+
+    @include s.up(s.$bpMd) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__textarea-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    @include s.up(s.$bpMd) {
+      grid-column: span 3 / span 3;
+    }
+  }
+
+  &__segmented {
+    width: 100%;
+  }
+
+  &__stepper-value {
+    font-family: s.$fontDisplay;
+    font-size: 14px;
+  }
+
+  &__stack {
+    display: flex;
+
+    > * + * {
+      margin-left: -10px;
+    }
+  }
+
+  &__stack-avatar {
+    box-shadow: 0 0 0 2px s.$card;
+  }
+
+  &__stack-more {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: s.$secondary;
+    font-size: 10px;
+    font-weight: 500;
+    box-shadow: 0 0 0 2px s.$card;
+    margin-left: -10px;
+  }
+
+  &__full {
+    width: 100%;
+  }
+
+  &__giveaway-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid s.$border;
+    border-radius: 16px;
+    background: s.$background;
+  }
+
+  &__giveaway-icon {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: s.alpha(s.$foreground, 0.06);
+    color: s.$foreground;
+  }
+
+  &__giveaway-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__giveaway-title {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__giveaway-meta {
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$muted;
+  }
+
+  &__toast {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid s.$border;
+    border-radius: 12px;
+    background: s.$charcoal;
+    font-size: 14px;
+    @include s.glow;
+  }
+
+  &__toast-icon {
+    flex-shrink: 0;
+    color: s.$warning;
+  }
+
+  &__footer {
+    padding: 40px 0;
+    border-top: 1px solid s.$border;
+    font-size: 12px;
+    text-align: center;
+    color: s.$muted;
+  }
+}
+
+.kit-section {
+  scroll-margin-top: 96px;
+  padding: 56px 0;
+  border-top: 1px solid s.$border;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 32px;
+
+    @include s.up(s.$bpMd) {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  &__index {
+    font-family: s.$fontMono;
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$muted;
+  }
+
+  &__title {
+    margin-top: 4px;
+    font-family: s.$fontDisplay;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 32px;
+    letter-spacing: -0.025em;
+  }
+
+  &__description {
+    max-width: 28rem;
+    font-size: 14px;
+    line-height: 20px;
+    color: s.$muted;
+  }
+}
+
+.specimen {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid s.$border;
+  border-radius: 16px;
+  background: s.$card;
+
+  &__body {
+    display: flex;
+    flex: 1 1 0%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 24px;
+  }
+
+  &__label {
+    padding: 10px 16px;
+    border-top: 1px solid s.$border;
+    font-family: s.$fontMono;
+    font-size: 11px;
+    line-height: 16px;
+    color: s.$muted;
+  }
+
+  &--wide {
+    @include s.up(s.$bpMd) {
+      grid-column: span 2 / span 2;
+    }
+  }
+}
+
+.swatch {
+  overflow: hidden;
+  border: 1px solid s.$border;
+  border-radius: 16px;
+  background: s.$card;
+
+  &__color {
+    display: flex;
+    height: 96px;
+    align-items: flex-end;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: s.$foreground;
+
+    &--light {
+      color: #09090b;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    font-family: s.$fontMono;
+    font-size: 11px;
+    line-height: 16px;
+    color: s.$muted;
+  }
+
+  &__value {
+    text-transform: uppercase;
+  }
+}
+
+// Type scale specimens
+.kit-type {
+  &--display {
+    font-family: s.$fontDisplay;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 40px;
+    letter-spacing: -0.025em;
+  }
+
+  &--h1 {
+    font-family: s.$fontDisplay;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  &--h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.025em;
+  }
+
+  &--body {
+    font-size: 14px;
+    line-height: 1.625;
+    color: s.$muted;
+  }
+
+  &--eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: s.$muted;
+  }
+
+  &--mono {
+    font-family: s.$fontMono;
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$muted;
+  }
+}
+
+.kit-textarea {
+  padding: 12px 14px;
+  resize: none;
+}

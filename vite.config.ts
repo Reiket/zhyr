@@ -12,11 +12,16 @@ export default defineConfig({
     alias: {
       '@base': path.resolve(__dirname, './src/@base'),
       '@app': path.resolve(__dirname, './src/app'),
+      '@assets': path.resolve(__dirname, './src/assets'),
     },
     
   },
   server: {
     open: true,
+    allowedHosts: [
+      'clients-avoiding-diffs-estimate.trycloudflare.com',
+      '.trycloudflare.com',
+    ],
   },
   build: {
     outDir: 'dist',

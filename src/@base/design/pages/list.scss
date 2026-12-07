@@ -1,0 +1,112 @@
+@use "../settings" as s;
+
+.list {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 16px 80px;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+// Giveaway row card (list screen)
+.giveaway-card {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid s.$border;
+  border-radius: 16px;
+  background: s.$card;
+  text-align: left;
+  color: inherit;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  @include s.hover {
+    background: s.alpha(s.$secondary, 0.6);
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__channel {
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$tg;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__ended {
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$muted;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    color: s.$muted;
+  }
+
+  &__tickets {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    color: s.$foreground;
+  }
+}
+
+.countdown-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: s.$secondary;
+  font-family: s.$fontMono;
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+
+  &__icon {
+    color: s.$muted;
+  }
+}

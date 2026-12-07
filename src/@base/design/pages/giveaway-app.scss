@@ -1,0 +1,47 @@
+@use "../settings" as s;
+
+// App shell: phone-sized frame, centred on larger screens
+.giveaway-app {
+  display: flex;
+  min-height: 100dvh;
+  align-items: flex-start;
+  justify-content: center;
+  background-color: #050506;
+  background-image: radial-gradient(ellipse at top, rgba(245, 245, 244, 0.06), transparent 60%);
+
+  @include s.up(s.$bpSm) {
+    align-items: center;
+    padding: 32px 0;
+  }
+
+  &__device {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 430px;
+    height: 100dvh;
+    flex-direction: column;
+    overflow: hidden;
+    background: s.$background;
+
+    @include s.up(s.$bpSm) {
+      height: 860px;
+      border: 1px solid s.$border;
+      border-radius: 2.75rem;
+      box-shadow: 0 0 0 8px #0f0f11, 0 0 0 9px rgba(245, 245, 244, 0.06), 0 40px 120px -30px rgba(245, 245, 244, 0.12);
+    }
+  }
+
+  &__scroll {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  &__screen {
+    min-height: 100%;
+    animation: slate-fade-in 0.3s ease-out;
+  }
+}
+
+// Dev screen switcher pinned to the bottom of the device frame
+

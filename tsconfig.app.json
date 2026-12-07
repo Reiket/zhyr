@@ -25,10 +25,10 @@
     "strictBindCallApply": true,
     "noFallthroughCasesInSwitch": true,
 
-    "baseUrl": ".",
     "paths": {
       "@base/*": ["./src/@base/*"],
-      "@app/*": ["./src/app/*"]
+      "@app/*": ["./src/app/*"],
+      "@assets/*": ["./src/assets/*"]
     }
   },
   "include": ["src"]

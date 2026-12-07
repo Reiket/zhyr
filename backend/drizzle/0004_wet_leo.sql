@@ -1,0 +1,2 @@
+ALTER TABLE "participants" ADD COLUMN "referred_by" integer;--> statement-breakpoint
+ALTER TABLE "participants" ADD CONSTRAINT "participants_referred_by_users_id_fk" FOREIGN KEY ("referred_by") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;
