@@ -118,11 +118,6 @@ export function ListScreen() {
                   ? 'У вас ще немає створених розіграшів'
                   : 'Ви ще не берете участь у жодному розіграші'}
               </StateMessage>
-              {tab === 'mine' && (
-                <button type="button" onClick={() => go('create')} className="list__empty-action">
-                  Створити розіграш
-                </button>
-              )}
             </div>
           ) : (
             <ul className="list__items" key={tab}>
