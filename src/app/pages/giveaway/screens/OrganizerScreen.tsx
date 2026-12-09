@@ -159,7 +159,7 @@ export function OrganizerScreen() {
             )}
           </section>
 
-          <Sheet open={sheet === 'edit'} onClose={closeSheet} title="Редагувати текст поста">
+          <Sheet open={sheet === 'edit'} onClose={closeSheet} title="Редагувати пост">
             <EditPostForm giveawayId={details.id} postText={details.postText} onDone={closeSheet} />
           </Sheet>
 

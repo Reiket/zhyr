@@ -110,41 +110,55 @@ export function ListScreen() {
         {current.status === 'failed' && <StateMessage>Не вдалося завантажити розіграші</StateMessage>}
         {(current.status === 'idle' || current.status === 'loading') && <StateMessage loading />}
 
-        {current.status === 'succeeded' && (
-          <ul className="list__items" key={tab}>
-            {tab === 'mine'
-              ? mine.items.map((giveaway) => (
-                  <GiveawayCard
-                    key={giveaway.id}
-                    title={giveaway.title}
-                    channel={giveaway.channel}
-                    active={giveaway.active}
-                    endsAt={giveaway.endsAt}
-                    onClick={() => openGiveaway(giveaway.id, giveaway.active ? 'organizer' : 'results')}
-                    meta={
-                      <>
-                        <Users size={14} /> {giveaway.participants.toLocaleString('uk-UA')}
-                      </>
-                    }
-                  />
-                ))
-              : joined.items.map((giveaway) => (
-                  <GiveawayCard
-                    key={giveaway.id}
-                    title={giveaway.title}
-                    channel={giveaway.channel}
-                    active={giveaway.active}
-                    endsAt={giveaway.endsAt}
-                    onClick={() => openGiveaway(giveaway.id, giveaway.active ? 'participant' : 'results')}
-                    meta={
-                      <span className="giveaway-card__tickets">
-                        <Ticket size={14} /> {giveaway.tickets} {pluralTickets(giveaway.tickets)}
-                      </span>
-                    }
-                  />
-                ))}
-          </ul>
-        )}
+        {current.status === 'succeeded' &&
+          (current.items.length === 0 ? (
+            <div className="list__empty">
+              <StateMessage>
+                {tab === 'mine'
+                  ? 'У вас ще немає створених розіграшів'
+                  : 'Ви ще не берете участь у жодному розіграші'}
+              </StateMessage>
+              {tab === 'mine' && (
+                <button type="button" onClick={() => go('create')} className="list__empty-action">
+                  Створити розіграш
+                </button>
+              )}
+            </div>
+          ) : (
+            <ul className="list__items" key={tab}>
+              {tab === 'mine'
+                ? mine.items.map((giveaway) => (
+                    <GiveawayCard
+                      key={giveaway.id}
+                      title={giveaway.title}
+                      channel={giveaway.channel}
+                      active={giveaway.active}
+                      endsAt={giveaway.endsAt}
+                      onClick={() => openGiveaway(giveaway.id, giveaway.active ? 'organizer' : 'results')}
+                      meta={
+                        <>
+                          <Users size={14} /> {giveaway.participants.toLocaleString('uk-UA')}
+                        </>
+                      }
+                    />
+                  ))
+                : joined.items.map((giveaway) => (
+                    <GiveawayCard
+                      key={giveaway.id}
+                      title={giveaway.title}
+                      channel={giveaway.channel}
+                      active={giveaway.active}
+                      endsAt={giveaway.endsAt}
+                      onClick={() => openGiveaway(giveaway.id, giveaway.active ? 'participant' : 'results')}
+                      meta={
+                        <span className="giveaway-card__tickets">
+                          <Ticket size={14} /> {giveaway.tickets} {pluralTickets(giveaway.tickets)}
+                        </span>
+                      }
+                    />
+                  ))}
+            </ul>
+          ))}
       </div>
     </div>
   )
