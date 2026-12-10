@@ -11,23 +11,17 @@ export async function finishGiveaway(db: Database, giveawayId: number, random?: 
       .update(giveaways)
       .set({ active: false })
       .where(and(eq(giveaways.id, giveawayId), eq(giveaways.active, true)))
-      .returning({ prizes: giveaways.prizes, twitchEnabled: giveaways.twitchEnabled, socials: giveaways.socials })
+      .returning({ prizes: giveaways.prizes })
     if (!ended) return
 
-    // Requirements: the Twitch check when Twitch is on, and the extra-link step when there are extra links
+    // Only participants who met every requirement can win
     const entries = await tx
       .select({
         userId: participants.userId,
         tickets: sql<number>`${participants.baseTickets} + ${participants.referralTickets}`.mapWith(Number),
       })
       .from(participants)
-      .where(
-        and(
-          eq(participants.giveawayId, giveawayId),
-          ended.twitchEnabled ? eq(participants.twitchDone, true) : undefined,
-          ended.socials.length > 0 ? eq(participants.extraDone, true) : undefined,
-        ),
-      )
+      .where(and(eq(participants.giveawayId, giveawayId), eq(participants.qualified, true)))
 
     const picked = drawWinners(entries, ended.prizes, random)
     if (picked.length === 0) return

@@ -5,6 +5,7 @@ import type { FastifyInstance } from 'fastify'
 import { buildApp } from '../app.js'
 import type { Database } from '../db/index.js'
 import { participants, users } from '../db/schema.js'
+import { syncParticipant } from '../giveaways/qualification.js'
 import { createTestDb } from '../test/db.js'
 import { signInitData } from '../test/init-data.js'
 
@@ -55,7 +56,8 @@ describe('organizer participants list', () => {
     }
 
     const [player] = await db.select({ id: users.id }).from(users).where(eq(users.telegramId, PLAYER.id))
-    await db.insert(participants).values({ giveawayId, userId: player.id, baseTickets: 1, referralTickets: 2 })
+    await db.insert(participants).values({ giveawayId, userId: player.id, baseTickets: 1, referralTickets: 2, telegramDone: true })
+    await syncParticipant(db, giveawayId, player.id)
   })
 
   after(() => app.close())

@@ -8,6 +8,7 @@ import { giveaways, participants, users } from '../db/schema.js'
 import { createTestDb } from '../test/db.js'
 import { signInitData } from '../test/init-data.js'
 import { finishDueGiveaways } from './finish.js'
+import { syncParticipant } from './qualification.js'
 
 const BOT_TOKEN = '123:test-token'
 const OWNER = { id: 1, first_name: 'Owner' }
@@ -83,7 +84,9 @@ describe('giveaway finish and winner draw', () => {
   }
 
   async function addParticipant(giveawayId: number, player: (typeof PLAYERS)[number], values = {}) {
-    await db.insert(participants).values({ giveawayId, userId: await userIdOf(player.id), baseTickets: 1, ...values })
+    const userId = await userIdOf(player.id)
+    await db.insert(participants).values({ giveawayId, userId, baseTickets: 1, telegramDone: true, ...values })
+    await syncParticipant(db, giveawayId, userId)
   }
 
   async function winnersOf(giveawayId: number) {

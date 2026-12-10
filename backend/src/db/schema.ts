@@ -52,7 +52,10 @@ export const participants = pgTable(
     baseTickets: integer('base_tickets').notNull().default(0),
     referralTickets: integer('referral_tickets').notNull().default(0),
     twitchDone: boolean('twitch_done').notNull().default(false),
+    telegramDone: boolean('telegram_done').notNull().default(false),
     extraDone: boolean('extra_done').notNull().default(false),
+    // Every requirement is met. Only qualified rows are counted, listed, and can win
+    qualified: boolean('qualified').notNull().default(false),
     referredBy: integer('referred_by').references(() => users.id),
     joinedAt: timestamp('joined_at', { withTimezone: true }).notNull().defaultNow(),
   },

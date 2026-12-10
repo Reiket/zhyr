@@ -278,4 +278,31 @@ describe('Twitch routes', () => {
     assert.equal(guest.twitchRefreshToken, null)
     assert.equal(guest.twitchLogin, null)
   })
+
+  it('drops a qualified participant from the count when they link a different Twitch account', async () => {
+    const relink = async () => {
+      const start = await app.inject({ method: 'POST', url: `/giveaways/${twitchGiveawayId}/twitch`, headers: as(GUEST) })
+      return new URL(start.json().url).searchParams.get('state') ?? ''
+    }
+
+    mockTwitch({ follows: true })
+    await app.inject({ method: 'GET', url: `/auth/twitch/callback?code=abc&state=${encodeURIComponent(await relink())}` })
+    await app.inject({ method: 'POST', url: `/giveaways/${twitchGiveawayId}/checks/twitch`, headers: as(GUEST) })
+
+    const qualified = await app.inject({ method: 'GET', url: `/giveaways/${twitchGiveawayId}`, headers: as(OWNER) })
+    assert.equal(qualified.json().participantsCount, 1)
+
+    await app.inject({ method: 'GET', url: `/auth/twitch/callback?code=abc&state=${encodeURIComponent(await relink())}` })
+
+    const participation = await app.inject({
+      method: 'GET',
+      url: `/giveaways/${twitchGiveawayId}/participation`,
+      headers: as(GUEST),
+    })
+    assert.equal(participation.json().twitchDone, false)
+    assert.equal(participation.json().baseTickets, 0)
+
+    const details = await app.inject({ method: 'GET', url: `/giveaways/${twitchGiveawayId}`, headers: as(OWNER) })
+    assert.equal(details.json().participantsCount, 0)
+  })
 })

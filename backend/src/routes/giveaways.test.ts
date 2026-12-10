@@ -7,6 +7,7 @@ import type { Database } from '../db/index.js'
 import { participants, users } from '../db/schema.js'
 import { createTestDb } from '../test/db.js'
 import { signInitData } from '../test/init-data.js'
+import { syncParticipant } from '../giveaways/qualification.js'
 import { TelegramApiError } from '../telegram/bot-api.js'
 
 const BOT_TOKEN = '123:test-token'
@@ -171,7 +172,10 @@ describe('giveaway routes', () => {
 
   it('reports a joined participant and the totals', async () => {
     const [guest] = await db.select({ id: users.id }).from(users).where(eq(users.telegramId, GUEST.id))
-    await db.insert(participants).values({ giveawayId, userId: guest.id, baseTickets: 1 })
+    await db
+      .insert(participants)
+      .values({ giveawayId, userId: guest.id, baseTickets: 1, telegramDone: true, twitchDone: true, extraDone: true })
+    await syncParticipant(db, giveawayId, guest.id)
 
     const response = await app.inject({
       method: 'GET',
@@ -193,7 +197,7 @@ describe('giveaway routes', () => {
     assert.equal(response.statusCode, 404)
   })
 
-  it('makes a subscribed user a participant with one base ticket', async () => {
+  it('records a subscribed user’s progress, but counts them only once every requirement is met', async () => {
     const created = await app.inject({ method: 'POST', url: '/giveaways', headers: as(OWNER), payload: draft })
     checkGiveawayId = created.json().id
     await app.inject({ method: 'POST', url: `/giveaways/${checkGiveawayId}/publish`, headers: as(OWNER) })
@@ -213,7 +217,8 @@ describe('giveaway routes', () => {
       headers: as(GUEST),
     })
     assert.equal(participation.json().telegramDone, true)
-    assert.equal(participation.json().baseTickets, 1)
+    // Twitch is still missing, so no ticket yet
+    assert.equal(participation.json().baseTickets, 0)
   })
 
   it('does not duplicate a participant who checks again', async () => {
@@ -225,7 +230,7 @@ describe('giveaway routes', () => {
     assert.deepEqual(check.json(), { done: true })
 
     const details = await app.inject({ method: 'GET', url: `/giveaways/${checkGiveawayId}`, headers: as(OWNER) })
-    assert.equal(details.json().participantsCount, 1)
+    assert.equal(details.json().participantsCount, 0)
   })
 
   it('removes a participant who is no longer subscribed', async () => {

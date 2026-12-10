@@ -4,7 +4,8 @@ import { z } from 'zod'
 import { createAuthenticate } from '../auth/authenticate.js'
 import { createState, type LinkState, verifyState } from '../auth/state.js'
 import type { Database } from '../db/index.js'
-import { giveaways, participants, users } from '../db/schema.js'
+import { giveaways, users } from '../db/schema.js'
+import { resetTwitchDone } from '../giveaways/qualification.js'
 import { encryptToken } from '../security/token-crypto.js'
 import { buildAuthorizeUrl, exchangeCode, fetchCurrentUser, type TwitchConfig } from '../twitch/oauth.js'
 
@@ -58,7 +59,7 @@ export const twitchRoutes: FastifyPluginAsync<TwitchRoutesOptions> = async (
       .update(users)
       .set({ twitchId: null, twitchLogin: null, twitchRefreshToken: null })
       .where(eq(users.id, request.userId))
-    await db.update(participants).set({ twitchDone: false }).where(eq(participants.userId, request.userId))
+    await resetTwitchDone(db, request.userId)
     return reply.code(204).send()
   })
 
@@ -99,7 +100,7 @@ export const twitchRoutes: FastifyPluginAsync<TwitchRoutesOptions> = async (
         })
         .where(eq(users.id, link.userId))
       // A new Twitch account means earlier follow checks no longer apply
-      await db.update(participants).set({ twitchDone: false }).where(eq(participants.userId, link.userId))
+      await resetTwitchDone(db, link.userId)
       return reply.redirect(`${returnTo}&twitch=linked`)
     } catch (error) {
       request.log.warn({ err: error }, 'Twitch linking failed')

@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm'
 import type { FastifyInstance } from 'fastify'
 import { buildApp } from '../app.js'
 import type { Database } from '../db/index.js'
-import { users } from '../db/schema.js'
+import { participants, users } from '../db/schema.js'
 import { createTestDb } from '../test/db.js'
 import { signInitData } from '../test/init-data.js'
 import { referralParam } from './referral.js'
@@ -90,7 +90,9 @@ describe('referrals', () => {
     return response.json()
   }
 
-  it('gives the owner a referral link for the giveaway', async () => {
+  it('gives the owner a referral link once the owner counts as a participant', async () => {
+    members.add(OWNER.id)
+    await telegramCheck(OWNER)
     const participation = await participationOf(OWNER)
     const ownerId = await userIdOf(OWNER.id)
     assert.equal(participation.referralLink, `${MINI_APP_LINK}?startapp=${referralParam(giveawayId, ownerId)}`)
@@ -122,12 +124,18 @@ describe('referrals', () => {
     assert.equal((await participationOf(CAROL)).referralFriends, 0)
   })
 
-  it('does not credit a referrer who has not joined', async () => {
+  it('does not record a referral from someone who has not joined', async () => {
     members.add(DAN.id)
-    // Owner never passed the Telegram check, so there is no participant row to credit
-    const ownerId = await userIdOf(OWNER.id)
-    await telegramCheck(DAN, referralParam(giveawayId, ownerId))
-    assert.equal((await participationOf(OWNER)).referralFriends, 0)
+    // Eve has an account but never passed the Telegram check, so she is not a participant
+    await app.inject({ method: 'GET', url: '/giveaways/mine', headers: launch({ id: 15, first_name: 'Eve' }) })
+    const eveId = await userIdOf(15)
+    await telegramCheck(DAN, referralParam(giveawayId, eveId))
+    const [dan] = await db
+      .select({ referredBy: participants.referredBy })
+      .from(participants)
+      .innerJoin(users, eq(users.id, participants.userId))
+      .where(eq(users.telegramId, DAN.id))
+    assert.equal(dan.referredBy, null)
   })
 
   it('removes the bonus when the referred friend unsubscribes', async () => {

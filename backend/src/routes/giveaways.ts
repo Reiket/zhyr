@@ -6,6 +6,7 @@ import type { Database } from '../db/index.js'
 import { giveaways, participants, users, winners } from '../db/schema.js'
 import { finishGiveaway } from '../giveaways/finish.js'
 import { publishResults } from '../giveaways/results.js'
+import { syncParticipant } from '../giveaways/qualification.js'
 import { parseReferrer, referralParam } from '../giveaways/referral.js'
 import type {
   IsBotAdmin,
@@ -134,7 +135,7 @@ export const giveawayRoutes: FastifyPluginAsync<GiveawayRoutesOptions> = async (
         ),
       })
       .from(participants)
-      .where(eq(participants.giveawayId, giveaway.id))
+      .where(and(eq(participants.giveawayId, giveaway.id), eq(participants.qualified, true)))
 
     return {
       id: giveaway.id,
@@ -172,7 +173,7 @@ export const giveawayRoutes: FastifyPluginAsync<GiveawayRoutesOptions> = async (
       .from(participants)
       .where(and(eq(participants.giveawayId, giveaway.id), eq(participants.userId, request.userId)))
       .limit(1)
-    if (!participant) {
+    if (!participant?.telegramDone) {
       return rejectWith(request, reply, 409, 'telegram_required', 'Complete the Telegram check first')
     }
 
@@ -200,6 +201,7 @@ export const giveawayRoutes: FastifyPluginAsync<GiveawayRoutesOptions> = async (
     }
 
     await db.update(participants).set({ twitchDone: follows }).where(eq(participants.id, participant.id))
+    await syncParticipant(db, giveaway.id, request.userId)
     return { done: follows }
   }
 
@@ -232,7 +234,7 @@ export const giveawayRoutes: FastifyPluginAsync<GiveawayRoutesOptions> = async (
         participants: count(participants.id),
       })
       .from(giveaways)
-      .leftJoin(participants, eq(participants.giveawayId, giveaways.id))
+      .leftJoin(participants, and(eq(participants.giveawayId, giveaways.id), eq(participants.qualified, true)))
       .where(eq(giveaways.ownerId, request.userId))
       .groupBy(giveaways.id)
       .orderBy(desc(giveaways.createdAt))
@@ -252,7 +254,7 @@ export const giveawayRoutes: FastifyPluginAsync<GiveawayRoutesOptions> = async (
       })
       .from(participants)
       .innerJoin(giveaways, eq(giveaways.id, participants.giveawayId))
-      .where(eq(participants.userId, request.userId))
+      .where(and(eq(participants.userId, request.userId), eq(participants.qualified, true)))
       .orderBy(desc(participants.joinedAt))
 
     return rows.map((row) => ({ ...row, endsAt: row.endsAt.toISOString() }))
@@ -378,7 +380,7 @@ export const giveawayRoutes: FastifyPluginAsync<GiveawayRoutesOptions> = async (
       return reply.code(404).send({ message: 'Giveaway not found' })
     }
 
-    // A participant row is created by the Telegram check (next step), so no row means not joined yet
+    // Progress is kept for everyone. Tickets, the referral link, and the totals count only qualified participants
     const [me] = await db
       .select()
       .from(participants)
@@ -387,28 +389,29 @@ export const giveawayRoutes: FastifyPluginAsync<GiveawayRoutesOptions> = async (
     const [{ total }] = await db
       .select({ total: count() })
       .from(participants)
-      .where(eq(participants.giveawayId, giveaway.id))
-
+      .where(and(eq(participants.giveawayId, giveaway.id), eq(participants.qualified, true)))
     const [viewer] = await db.select({ twitchLogin: users.twitchLogin }).from(users).where(eq(users.id, request.userId))
+    const qualified = me?.qualified === true
 
-    // Twitch follow status is filled in from the Twitch check. Each referred friend who stays adds one bonus ticket
+    // Each referred friend who qualifies adds one bonus ticket
     return {
-      telegramDone: me !== undefined,
+      telegramDone: me?.telegramDone ?? false,
       twitchDone: me?.twitchDone || !giveaway.twitchEnabled,
       // Giveaways without extra links have nothing to complete
       extraDone: me?.extraDone || giveaway.socials.length === 0,
       twitchLogin: viewer?.twitchLogin ?? null,
-      baseTickets: me?.baseTickets ?? 0,
+      baseTickets: qualified ? (me?.baseTickets ?? 0) : 0,
       referralLink:
-        giveaway.referral && miniAppLink ? `${miniAppLink}?startapp=${referralParam(giveaway.id, request.userId)}` : '',
-      referralFriends: me?.referralTickets ?? 0,
-      referralBonus: me?.referralTickets ?? 0,
+        giveaway.referral && miniAppLink && qualified
+          ? `${miniAppLink}?startapp=${referralParam(giveaway.id, request.userId)}`
+          : '',
+      referralFriends: qualified ? (me?.referralTickets ?? 0) : 0,
+      referralBonus: qualified ? (me?.referralTickets ?? 0) : 0,
       totalParticipants: total,
     }
   })
 
-  // Joining happens here: a user who is subscribed gets a participant row with one base ticket.
-  // A user who unsubscribes is removed again, so the row always means "currently qualifies".
+  // Each check records its progress on the participant row. A row counts only once every requirement is met
   app.post('/giveaways/:id/checks/:step', async (request, reply) => {
     const params = checkParamsSchema.safeParse(request.params)
     if (!params.success) {
@@ -439,48 +442,36 @@ export const giveawayRoutes: FastifyPluginAsync<GiveawayRoutesOptions> = async (
       return reply.code(502).send({ code: 'telegram_unavailable', message: 'Telegram check failed', reason })
     }
 
-    // Joining and leaving also settle the referrer's bonus ticket, in the same transaction
     if (isMember) {
-      await db.transaction(async (tx) => {
-        const referrerId = parseReferrer(request.startParam, giveaway.id, request.userId)
-        const [referrer] =
-          referrerId === undefined
-            ? []
-            : await tx
-                .select({ id: participants.id })
-                .from(participants)
-                .where(and(eq(participants.giveawayId, giveaway.id), eq(participants.userId, referrerId)))
-                .limit(1)
-        const referredBy = referrer && referrerId !== undefined ? referrerId : null
+      // The first check creates the progress row. A referral is recorded only if the referrer already counts
+      const referrerId = parseReferrer(request.startParam, giveaway.id, request.userId)
+      const [referrer] =
+        referrerId === undefined
+          ? []
+          : await db
+              .select({ id: participants.id })
+              .from(participants)
+              .where(
+                and(
+                  eq(participants.giveawayId, giveaway.id),
+                  eq(participants.userId, referrerId),
+                  eq(participants.qualified, true),
+                ),
+              )
+              .limit(1)
+      const referredBy = referrer && referrerId !== undefined ? referrerId : null
 
-        const joined = await tx
-          .insert(participants)
-          .values({ giveawayId: giveaway.id, userId: request.userId, baseTickets: 1, referredBy })
-          .onConflictDoNothing({ target: [participants.giveawayId, participants.userId] })
-          .returning({ id: participants.id })
-
-        if (joined.length > 0 && referredBy !== null) {
-          await tx
-            .update(participants)
-            .set({ referralTickets: sql`${participants.referralTickets} + 1` })
-            .where(and(eq(participants.giveawayId, giveaway.id), eq(participants.userId, referredBy)))
-        }
-      })
+      await db
+        .insert(participants)
+        .values({ giveawayId: giveaway.id, userId: request.userId, baseTickets: 1, telegramDone: true, referredBy })
+        .onConflictDoUpdate({ target: [participants.giveawayId, participants.userId], set: { telegramDone: true } })
     } else {
-      await db.transaction(async (tx) => {
-        const [removed] = await tx
-          .delete(participants)
-          .where(and(eq(participants.giveawayId, giveaway.id), eq(participants.userId, request.userId)))
-          .returning({ referredBy: participants.referredBy })
-
-        if (removed?.referredBy) {
-          await tx
-            .update(participants)
-            .set({ referralTickets: sql`greatest(${participants.referralTickets} - 1, 0)` })
-            .where(and(eq(participants.giveawayId, giveaway.id), eq(participants.userId, removed.referredBy)))
-        }
-      })
+      await db
+        .update(participants)
+        .set({ telegramDone: false })
+        .where(and(eq(participants.giveawayId, giveaway.id), eq(participants.userId, request.userId)))
     }
+    await syncParticipant(db, giveaway.id, request.userId)
 
     return { done: isMember }
   })
@@ -558,15 +549,16 @@ export const giveawayRoutes: FastifyPluginAsync<GiveawayRoutesOptions> = async (
     }
 
     const [participant] = await db
-      .select({ id: participants.id })
+      .select({ id: participants.id, telegramDone: participants.telegramDone })
       .from(participants)
       .where(and(eq(participants.giveawayId, giveaway.id), eq(participants.userId, request.userId)))
       .limit(1)
-    if (!participant) {
+    if (!participant?.telegramDone) {
       return rejectWith(request, reply, 409, 'telegram_required', 'Complete the Telegram check first')
     }
 
     await db.update(participants).set({ extraDone: true }).where(eq(participants.id, participant.id))
+    await syncParticipant(db, giveaway.id, request.userId)
     return { done: true }
   })
 
@@ -661,7 +653,7 @@ export const giveawayRoutes: FastifyPluginAsync<GiveawayRoutesOptions> = async (
       })
       .from(participants)
       .innerJoin(users, eq(users.id, participants.userId))
-      .where(eq(participants.giveawayId, owned.id))
+      .where(and(eq(participants.giveawayId, owned.id), eq(participants.qualified, true)))
       .orderBy(desc(participants.joinedAt))
 
     return rows.map((row) => ({

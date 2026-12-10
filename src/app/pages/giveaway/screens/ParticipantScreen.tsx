@@ -318,7 +318,7 @@ export function ParticipantScreen() {
                 <p className="participant__pending">Виконайте всі умови, щоб отримати квиток</p>
               )}
             </div>
-          ) : (
+          ) : allDone ? (
             <div className="stack fade-in">
               <Card className="stack">
                 <p className="create-label">Ваше реферальне посилання</p>
@@ -351,6 +351,8 @@ export function ParticipantScreen() {
                 ))}
               </dl>
             </div>
+          ) : (
+            <p className="participant__pending">Реферальна програма відкриється, коли виконаєте всі умови</p>
           )}
         </div>
       )}

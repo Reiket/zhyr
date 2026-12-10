@@ -9,6 +9,7 @@ import { createTestDb } from '../test/db.js'
 import { signInitData } from '../test/init-data.js'
 import { TelegramApiError, type PostPublisher, type ResultsPost, type ResultsPoster } from '../telegram/bot-api.js'
 import { publishPendingResults } from './results.js'
+import { syncParticipant } from './qualification.js'
 
 const BOT_TOKEN = '123:test-token'
 const OWNER = { id: 1, first_name: 'Owner' }
@@ -79,7 +80,8 @@ describe('announcing results in the channel', () => {
 
   async function addParticipant(giveawayId: number, telegramId: number) {
     const [user] = await db.select({ id: users.id }).from(users).where(eq(users.telegramId, telegramId))
-    await db.insert(participants).values({ giveawayId, userId: user.id, baseTickets: 1 })
+    await db.insert(participants).values({ giveawayId, userId: user.id, baseTickets: 1, telegramDone: true })
+    await syncParticipant(db, giveawayId, user.id)
   }
 
   function finish(giveawayId: number) {
